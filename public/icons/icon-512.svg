@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="108" fill="#0b2538"/>
+  <path d="M96 280c48-74 122-112 212-112 48 0 84 22 112 54-28 44-68 74-122 84-64 10-124-6-172-40l-30 30v-16z" fill="#14b8a6" opacity="0.22"/>
+  <path d="M116 260c42-58 112-90 192-90 40 0 74 18 102 48-28 38-64 64-112 72-58 8-112-6-156-34l-26 24v-20z" fill="none" stroke="#2dd4bf" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="326" cy="228" r="14" fill="#ffffff"/>
+  <path d="M224 342h64M256 310v64" stroke="#ffffff" stroke-width="18" stroke-linecap="round"/>
+  <text x="256" y="440" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="56" font-weight="700" fill="#ffffff" letter-spacing="3">VETAQUA</text>
+</svg>

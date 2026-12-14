@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180">
+  <rect width="180" height="180" fill="#0b2538"/>
+  <path d="M40 92c15-20 39-32 68-32 14 0 26 7 35 17-9 13-22 22-39 25-20 3-39-2-54-12l-10 9v-7z" fill="none" stroke="#2dd4bf" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="114" cy="80" r="4.5" fill="#ffffff"/>
+  <path d="M78 120h24M90 108v24" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+  <text x="90" y="156" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#ffffff" letter-spacing="1">VETAQUA</text>
+</svg>
