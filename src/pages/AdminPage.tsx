@@ -298,7 +298,7 @@ export function AdminPage() {
   // ================= LOCKED PIN GATE =================
   if (!isUnlocked) {
     return (
-      <div className="min-h-dvh bg-[#0b2538] text-white flex flex-col justify-between px-4 py-6">
+      <div className="min-h-dvh bg-[#0b2538] text-white flex flex-col justify-between px-4 pt-[calc(1.25rem+env(safe-area-inset-top))] pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
         <div className="max-w-sm w-full mx-auto flex items-center justify-between">
           <Link
             to="/"
@@ -384,8 +384,8 @@ export function AdminPage() {
   // ================= UNLOCKED ADMIN DASHBOARD =================
   return (
     <div className="min-h-dvh bg-[#f4f7f9] text-slate-900 flex flex-col">
-      {/* Header */}
-      <header className="sticky top-0 z-30 bg-[#0b2538] text-white shadow-md">
+      {/* Header (iOS safe-area aware) */}
+      <header className="sticky top-0 z-30 bg-[#0b2538] text-white shadow-md pt-[env(safe-area-inset-top)]">
         <div className="max-w-lg mx-auto px-4 py-3 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
             <Link
@@ -446,7 +446,7 @@ export function AdminPage() {
 
       {/* Toast */}
       {toast && (
-        <div className="fixed top-16 left-0 right-0 z-50 px-4 pointer-events-none">
+        <div className="fixed top-[calc(4.25rem+env(safe-area-inset-top))] left-0 right-0 z-50 px-4 pointer-events-none">
           <div
             className={`max-w-lg mx-auto rounded-xl px-4 py-3 shadow-lg text-sm font-medium flex items-center gap-2.5 pointer-events-auto border ${
               toast.type === 'error'

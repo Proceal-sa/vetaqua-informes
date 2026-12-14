@@ -526,8 +526,8 @@ export function VeterinarioPage() {
         onChange={handleCameraFileChange}
       />
 
-      {/* Top App Bar */}
-      <header className="sticky top-0 z-30 bg-[#0b2538] text-white shadow-md">
+      {/* Top App Bar (iOS safe-area aware) */}
+      <header className="sticky top-0 z-30 bg-[#0b2538] text-white shadow-md pt-[env(safe-area-inset-top)]">
         <div className="max-w-lg mx-auto px-4 py-3 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
             {screen !== 'setup' ? (
@@ -550,38 +550,29 @@ export function VeterinarioPage() {
             <div className="min-w-0">
               <h1 className="text-[15px] font-bold tracking-tight whitespace-nowrap">VetAqua Informes</h1>
               <p className="text-[10px] text-teal-200/90 leading-tight whitespace-nowrap">
-                Necropsia · Offline-First
+                Necropsia Acuícola · Offline-First
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0">
             <span
-              className={`inline-flex items-center gap-1 px-2 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap ${
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap ${
                 isOnline
                   ? 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/30'
                   : 'bg-amber-500/25 text-amber-200 border border-amber-400/40'
               }`}
             >
-              {isOnline ? <Wifi className="w-3 h-3" /> : <WifiOff className="w-3 h-3" />}
+              {isOnline ? <Wifi className="w-3.5 h-3.5" /> : <WifiOff className="w-3.5 h-3.5" />}
               {isOnline ? 'En línea' : 'Sin señal'}
             </span>
-
-            <Link
-              to="/admin"
-              className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-medium text-slate-100 whitespace-nowrap transition"
-              title="Ir al panel de redacción manual"
-            >
-              <Lock className="w-3 h-3" />
-              <span>Admin</span>
-            </Link>
           </div>
         </div>
       </header>
 
       {/* Toast Notification */}
       {statusToast && (
-        <div className="fixed top-16 left-0 right-0 z-50 px-4 pointer-events-none">
+        <div className="fixed top-[calc(4.25rem+env(safe-area-inset-top))] left-0 right-0 z-50 px-4 pointer-events-none">
           <div
             className={`max-w-lg mx-auto rounded-xl px-4 py-3 shadow-lg text-sm font-medium flex items-center gap-2.5 pointer-events-auto border ${
               statusToast.type === 'error'
@@ -1288,9 +1279,24 @@ export function VeterinarioPage() {
         )}
       </main>
 
+      {/* Sticky Bottom Admin Entry Bar (Setup & Waiting views) */}
+      {screen !== 'call' && (
+        <footer className="fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 px-4 pt-2.5 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(0,0,0,0.06)]">
+          <div className="max-w-lg mx-auto">
+            <Link
+              to="/admin"
+              className="w-full py-3.5 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 active:bg-slate-300 border border-slate-300 text-slate-800 font-bold text-sm flex items-center justify-center gap-2 transition"
+            >
+              <Lock className="w-4 h-4 text-[#0b2538]" />
+              <span>Ingresar a Administrador</span>
+            </Link>
+          </div>
+        </footer>
+      )}
+
       {/* Sticky Bottom Submission Bar during Active Call */}
       {screen === 'call' && activeDraft && (
-        <div className="fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 px-4 py-3 shadow-[0_-4px_16px_rgba(0,0,0,0.06)]">
+        <div className="fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(0,0,0,0.06)]">
           <div className="max-w-lg mx-auto space-y-1.5">
             {isOnline ? (
               <button
